@@ -5,10 +5,14 @@ license: MIT
 description: Composable AI locomotion, patrol, greeting, flocking, and ambient fauna behaviors for Garnet ECS & SceneData
 dependencies:
   garnet-ecs:
-    path: ../ecs
+    github: garnet-engine/ecs
+    branch: main
   garnet-math:
-    path: ../math
+    github: garnet-engine/math
+    branch: main
   garnet-scene:
-    path: ../scene
+    github: garnet-engine/scene
+    branch: main
   garnet-scene-data:
-    path: ../scene-data
+    github: garnet-engine/scene-data
+    branch: main
