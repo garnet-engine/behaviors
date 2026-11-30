@@ -1,0 +1,14 @@
+name: garnet-behaviors
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: MIT
+description: Composable AI locomotion, patrol, greeting, flocking, and ambient fauna behaviors for Garnet ECS & SceneData
+dependencies:
+  garnet-ecs:
+    path: ../ecs
+  garnet-math:
+    path: ../math
+  garnet-scene:
+    path: ../scene
+  garnet-scene-data:
+    path: ../scene-data
