@@ -78,7 +78,7 @@ module Garnet::Behaviors
         w.query(WanderAgent, S::Transform3D) do |entity, agent, _|
           next if entity.dead?
           pos = @scene.world_position_3d(entity)
-          rng = agent.rng_state == 0_u32 ? (agent.seed.to_u32 ^ entity.object_id.to_u32! | 1_u32) : agent.rng_state
+          rng = agent.rng_state == 0_u32 ? (agent.seed.to_u32 ^ entity.id.to_u32! | 1_u32) : agent.rng_state
           timer = agent.timer - dt
 
           case agent.state

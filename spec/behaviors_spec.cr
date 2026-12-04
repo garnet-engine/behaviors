@@ -125,6 +125,20 @@ describe Garnet::Behaviors do
     scene_helper.world_position_3d(inst["gull"]).y.should be > 2.2_f32
   end
 
+  it "names a runtime greeter without a scene node by its entity id" do
+    BehaviorSpec::Log.greetings.clear
+    world = Garnet::World.new
+    world.add_plugin(Garnet::SceneData::SchemaPlugin.new { |r| r.register_all(BehaviorSpec) })
+    world.add_plugins(Garnet::Behaviors::Plugins.new)
+    link = Garnet::SceneData::ActionLink(Garnet::SceneData::TriggerEvent).new("behavior_spec.greet", 1,
+      Garnet::SceneData::Registry::Values.new, ->(event : Garnet::SceneData::TriggerEvent) { BehaviorSpec::GreetAction.new("Hi").call(event) })
+    greeter = world.spawn(Garnet::Scene::Components::Transform3D.new(0_f32, 0_f32, 0_f32),
+      Garnet::Behaviors::ProximityGreet.new(radius: 3_f32, on_greet: link))
+    world.spawn(Garnet::Scene::Components::Transform3D.new(1_f32, 0_f32, 0_f32), Garnet::SceneData::TriggerActor.new("player"))
+    world.frame(0.05_f32)
+    BehaviorSpec::Log.greetings.should eq(["entity:#{greeter.id}:Hi"])
+  end
+
   it "supports disabling individual behavior plugins while preserving their SceneData schemas" do
     world = Garnet::World.new
     world.add_plugin(Garnet::SceneData::SchemaPlugin.new)

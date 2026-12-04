@@ -95,7 +95,7 @@ module Garnet::Behaviors
             patrol = greet.pause_patrol? ? entity[WaypointPatrol]?.try(&.with_runtime(paused: true, moving: false)) : nil
             if !greet.greeting? && cd <= 0_f32
               if link = greet.on_greet
-                nid = entity[Garnet::SceneData::SceneNode]?.try(&.id) || entity.object_id.to_s
+                nid = entity[Garnet::SceneData::SceneNode]?.try(&.id) || "entity:#{entity.id}"
                 events << {link, Garnet::SceneData::TriggerEvent.new(:enter, entity, nid, apos,
                   actor: actor, instance: instance, tag: "greet", world: w)}
               end
